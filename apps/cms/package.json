@@ -1,0 +1,9 @@
+{
+	"name": "cms",
+	"private": true,
+	"devDependencies": {
+		"decap-cms": "3.20.0",
+		"decap-server": "3.12.1",
+		"vite": "8.4.6"
+	}
+}

@@ -1,0 +1,22 @@
+backend:
+  name: proxy
+  proxy_url: http://127.0.0.1:8081/api/v1
+  branch: main
+publish_mode: simple
+media_folder: media
+collections:
+  - name: fixtures
+    label: Development fixtures
+    files:
+      - name: draft
+        label: Local draft
+        file: content/draft.json
+        format: json
+        fields:
+          - {
+              name: title,
+              label: Title,
+              widget: string,
+              pattern: ["^M0-DRAFT-.+", "Keep the M0-DRAFT- prefix"],
+            }
+          - { name: draft, label: Draft, widget: hidden, default: true }

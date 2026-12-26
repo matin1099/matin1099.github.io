@@ -1,0 +1,24 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": "24.24.0"
+  },
+  "scripts": {
+    "dev": "pnpm --dir apps/web exec next dev -H 127.0.0.1",
+    "cms": "node apps/cms/server.mjs",
+    "check": "pnpm --dir apps/web exec tsc --noEmit",
+    "lint": "biome lint apps/web/src apps/web/next.config.mjs apps/cms scripts tests",
+    "test": "node --test tests/unit.mjs",
+    "validate:content": "node scripts/validate.mjs",
+    "build": "pnpm validate:content && pnpm --dir apps/web exec next build --webpack && node scripts/export.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test:e2e": "node tests/pages.mjs && node tests/cms.mjs",
+    "perf": "node scripts/export.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "playwright-core": "1.66.1"
+  }
+}
